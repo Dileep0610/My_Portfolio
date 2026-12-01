@@ -87,11 +87,11 @@ const AboutSection = () => {
               </div>
               <div className="flex flex-col sm:flex-row gap-4 mt-3 text-slate-700 dark:text-slate-300 text-base font-medium">
                 <div className="flex items-center gap-2 text-left text-sm md:text-base"><FaMapMarkerAlt className="text-light-text-primary dark:text-text-primary" /> Srikakulam, Andhra Pradesh, India</div>
-                <div className="flex items-center gap-2 text-left text-sm md:text-base"><FaEnvelope className="text-light-text-primary dark:text-text-primary" /> kottakotadileepkumar5@gmail.com</div>
+                <div className="flex items-center gap-2 text-left text-sm md:text-base"><FaEnvelope className="text-light-text-primary dark:text-text-primary" /> kothakotadileepkumar5@gmail.com</div>
               </div>
               <div className="flex flex-wrap gap-3 mt-6">
                 <a
-                  href="mailto:kottakotadileepkumar5@gmail.com"
+                  href="mailto:kothakotadileepkumar5@gmail.com"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-heading bg-gradient-to-r from-black via-gray-800 to-gray-900 dark:from-white dark:via-gray-200 dark:to-gray-100 text-white dark:text-black shadow-lg hover:scale-105 transition-all duration-300 font-semibold text-base"
                 >
                   <FaBriefcase /> Let's Connect

@@ -89,7 +89,7 @@ This project is licensed under the MIT License.
 
 ## 📫 Contact
 
-- **Email:** [kottakotadileepkumar5@gmail.com](mailto:kottakotadileepkumar5@gmail.com)
+- **Email:** [kothakotadileepkumar5@gmail.com](mailto:kothakotadileepkumar5@gmail.com)
 - **LinkedIn:** [Kothakota Dileep Kumar](https://www.linkedin.com/in/dileep0610/)
 - **GitHub:** [@Dileep0610](https://github.com/Dileep0610)
 
