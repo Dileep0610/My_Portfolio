@@ -9,6 +9,7 @@ import {
   useReducedMotion,
 } from 'framer-motion';
 import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt, FaWhatsapp } from 'react-icons/fa';
+import { GlowingEffect } from './ui/glowing-effect';
 
 interface ContactItem {
   label: string;
@@ -125,7 +126,7 @@ const ContactCard = ({ link, index, canTilt }: ContactCardProps) => {
 
         {/* Floating 3D Glass Card Inner Surface */}
         <div
-          className="relative flex-1 flex flex-col items-center justify-center text-center gap-3 p-5 sm:p-6 rounded-[15px] bg-gradient-to-b from-[#1e1b2b]/85 via-[#14131d]/90 to-[#0e0d14]/95 backdrop-blur-xl overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]"
+          className="relative flex-1 flex flex-col items-center justify-center text-center gap-3 p-5 sm:p-6 rounded-[15px] bg-[#09090b]/95 backdrop-blur-xl overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
           style={{ transformStyle: 'preserve-3d' }}
         >
           {/* Cursor-following specular light reflection */}
@@ -147,7 +148,7 @@ const ContactCard = ({ link, index, canTilt }: ContactCardProps) => {
             style={{ transform: enableInteractive3D ? 'translateZ(42px)' : undefined }}
           >
             <div className="absolute w-12 h-12 rounded-full bg-[#9875FF]/15 blur-md group-hover:bg-[#9875FF]/35 group-hover:scale-125 transition-all duration-300 pointer-events-none" />
-            <div className="relative z-10 w-12 h-12 rounded-xl bg-[#1a1726]/90 border border-[#393344] group-hover:border-[#9875FF]/60 flex items-center justify-center text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] group-hover:scale-110 transition-all duration-300">
+            <div className="relative z-10 w-12 h-12 rounded-xl bg-black/90 border border-[#393344] group-hover:border-[#9875FF]/60 flex items-center justify-center text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] group-hover:scale-110 transition-all duration-300">
               <span
                 className="transition-colors duration-300"
                 style={{ color: isHovered ? link.accentColor : '#FFFFFF' }}
@@ -178,6 +179,9 @@ const ContactCard = ({ link, index, canTilt }: ContactCardProps) => {
 const ContactSection = () => {
   const shouldReduceMotion = useReducedMotion();
   const [canTilt, setCanTilt] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [panelHovered, setPanelHovered] = useState(false);
+  const [panelSpotlight, setPanelSpotlight] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -188,6 +192,18 @@ const ContactSection = () => {
     return () => mediaQuery.removeEventListener('change', updateTiltCapability);
   }, []);
 
+  const handlePanelMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!panelRef.current || !canTilt || shouldReduceMotion) return;
+      const rect = panelRef.current.getBoundingClientRect();
+      setPanelSpotlight({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      });
+    },
+    [canTilt, shouldReduceMotion]
+  );
+
   return (
     <section id="contact" className="relative py-16 md:py-24 overflow-x-clip">
       {/* Subtle purple ambient lighting behind contact section (preserves flowing background) */}
@@ -195,7 +211,7 @@ const ContactSection = () => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center z-0"
       >
-        <div className="w-[min(90vw,46rem)] h-72 rounded-full bg-gradient-to-r from-[#9875FF]/12 via-[#657BFF]/10 to-[#9875FF]/12 blur-[110px]" />
+        <div className="w-[min(90vw,46rem)] h-72 rounded-full bg-gradient-to-r from-[#9875FF]/15 via-[#657BFF]/12 to-[#9875FF]/15 blur-[110px]" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 md:px-12">
@@ -209,26 +225,48 @@ const ContactSection = () => {
           </p>
         </div>
 
-        {/* Elevated Main 3D Glass Panel */}
+        {/* Elevated Main 3D Black Glass Panel with Interactive Lighting */}
         <motion.div
+          ref={panelRef}
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative rounded-3xl p-[1px] bg-gradient-to-br from-[#9875FF]/35 via-[#393344]/75 to-[#657BFF]/30 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.9),0_0_45px_-12px_rgba(152,117,255,0.22)]"
+          onMouseMove={handlePanelMouseMove}
+          onMouseEnter={() => canTilt && !shouldReduceMotion && setPanelHovered(true)}
+          onMouseLeave={() => setPanelHovered(false)}
+          className="group/panel relative rounded-3xl p-[1px] bg-gradient-to-br from-[#9875FF]/40 via-[#393344]/80 to-[#657BFF]/35 hover:from-[#9875FF]/65 hover:via-[#657BFF]/45 hover:to-[#9875FF]/65 transition-all duration-500 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95),0_0_50px_-10px_rgba(152,117,255,0.28)] hover:shadow-[0_28px_80px_-15px_rgba(0,0,0,0.95),0_0_65px_-8px_rgba(152,117,255,0.4)]"
         >
-          {/* Main Translucent Glass Container */}
-          <div className="relative rounded-[23px] bg-gradient-to-b from-[#171522]/75 via-[#100f18]/80 to-[#0a0910]/88 backdrop-blur-2xl p-5 sm:p-8 md:p-12 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.14)]">
-            {/* Top specular rim lighting */}
-            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#C3B5DC]/40 to-transparent pointer-events-none" />
+          {/* Reactive Perimeter Border Lighting */}
+          <GlowingEffect
+            spread={45}
+            glow={true}
+            disabled={Boolean(shouldReduceMotion)}
+            proximity={80}
+            inactiveZone={0.01}
+            borderWidth={1.5}
+          />
 
-            {/* Subtle internal corner ambient light */}
-            <div className="pointer-events-none absolute -top-24 -left-24 w-64 h-64 rounded-full bg-[#9875FF]/10 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-[#657BFF]/10 blur-3xl" />
+          {/* Main Translucent Black Glass Container */}
+          <div className="relative rounded-[23px] bg-black/90 backdrop-blur-2xl p-5 sm:p-8 md:p-12 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.14)]">
+            {/* Cursor-following spotlight lighting on the black card surface */}
+            {panelHovered && canTilt && !shouldReduceMotion && (
+              <div
+                className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+                style={{
+                  background: `radial-gradient(480px circle at ${panelSpotlight.x}px ${panelSpotlight.y}px, rgba(152, 117, 255, 0.12), rgba(101, 123, 255, 0.05) 45%, transparent 72%)`,
+                }}
+              />
+            )}
+
+            {/* Top specular rim lighting */}
+            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#C3B5DC]/50 to-transparent pointer-events-none" />
+            {/* Bottom subtle violet edge rim light */}
+            <div className="absolute inset-x-12 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-[#9875FF]/35 to-transparent pointer-events-none" />
 
             {/* Location Pill */}
             <div className="relative z-10 flex justify-center mb-8 md:mb-10">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#191625]/80 border border-[#393344] backdrop-blur-md text-[#C3B5DC] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] text-xs sm:text-sm">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/85 border border-[#393344] backdrop-blur-md text-[#C3B5DC] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] text-xs sm:text-sm">
                 <FaMapMarkerAlt className="text-[#9875FF] flex-shrink-0" />
                 <span className="font-medium text-white/90">Srikakulam, Andhra Pradesh, India</span>
               </div>

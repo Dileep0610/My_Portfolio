@@ -24,14 +24,6 @@ export const projects = [
     demo: 'https://raktha-sethu.web.app',
     image: '/Blood.jpg',
   },
-  {
-    name: 'Sustainable Waste Management',
-    description: 'Built a full-stack AI-powered waste management platform using React, Flask, Firebase, and Groq LLaMA 3.3-70B. Features include AI waste classification, disposal guidance, recycling recommendations, collection center mapping, Firebase authentication, scan history, and sustainability analytics dashboards.',
-    tags: ['React', 'Flask', 'Python', 'Firebase', 'Firestore', 'Firebase Authentication', 'Groq AI', 'LLaMA 3.3-70B', 'Generative AI', 'Chart.js', 'Leaflet.js', 'OpenStreetMap', 'Axios', 'Tailwind CSS'],
-    github: 'https://github.com/Dileep0610/Sustainable-Waste-Management',
-    demo: 'https://sustainable-waste-management-nu.vercel.app',
-    image: '/WasteGuideAI.jpg',
-  },
 
   {
     name: 'ClimateScope',
